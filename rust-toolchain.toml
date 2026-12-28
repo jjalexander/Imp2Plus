@@ -1,0 +1,5 @@
+# The game is a 32-bit Windows program, so the DLL that goes into it is built for that target, whatever
+# system you build on. With this file, rustup installs the target the first time you run cargo.
+[toolchain]
+channel = "stable"
+targets = ["i686-pc-windows-msvc"]

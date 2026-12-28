@@ -1,0 +1,44 @@
+name: Report a problem
+description: The game crashes, hangs, looks wrong or does something else it should not do.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. The [list of known bugs](https://github.com/jjalexander/Imp2Plus/blob/main/documentation/known-problems.md) may already have the answer.
+
+        **Everything you write or attach here is public.**
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Also say what you expected. If the game showed a message, copy its text.
+    validations:
+      required: true
+  - type: textarea
+    id: before
+    attributes:
+      label: What did you do just before?
+      description: For example, "I loaded a save, ended the turn and clicked a ship". Does it happen every time?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log file
+      description: |
+        Drop the file `Imp2Plus-log.txt` here. It is in the game folder, next to `Imperialism II.exe`.
+
+        **Not there?** Press Windows+R, enter `%LOCALAPPDATA%\Imp2Plus` and look there. If both places have one, attach the newer file.
+
+        **No log at all, or none from today?** Install the [latest version](https://github.com/jjalexander/Imp2Plus/releases/latest) and start the game again. If there still is none, leave this empty and say so above, and also whether the file `Imp2Plus.dll` is still in the game folder.
+
+        For a problem with a multiplayer game, the logs of both players help most.
+  - type: textarea
+    id: more
+    attributes:
+      label: Screenshot or saved game (optional)
+      description: |
+        If something looks wrong, a screenshot helps most. The lobby of a multiplayer game can show your IP address: cover it in the picture.
+
+        If it happens with one saved game, add it from the folder `Save`: right-click it, compress it to a ZIP file and drop that here. If your newest saves are not in that folder, press Windows+R, enter `%LOCALAPPDATA%\VirtualStore` and look for the game's folder there.

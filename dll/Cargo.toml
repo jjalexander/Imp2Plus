@@ -1,0 +1,14 @@
+[package]
+name = "imp2plus-dll"
+version = "1.0.6"
+edition = "2024"
+description = "The DLL that Imperialism II loads, which makes it use the monitor's own resolution. The patcher's build script builds and embeds it."
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "imp2plus"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+bench = false

@@ -1,0 +1,30 @@
+[package]
+name = "imp2plus-patcher"
+version = "1.0.6"
+edition = "2024"
+description = "Installs Imp2Plus, which makes Imperialism II (GOG release) use the monitor's own resolution"
+license = "GPL-3.0-only"
+publish = false
+
+[[bin]]
+name = "Imperialism2Plus"
+path = "src/main.rs"
+
+[workspace]
+members = ["dll"]
+# The DLL is not built on its own: build.rs builds it for the game and puts it into the patcher.
+default-members = ["."]
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# The DLL scales the whole picture many times a second.
+[profile.release.package.imp2plus-dll]
+opt-level = 3

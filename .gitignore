@@ -1,0 +1,6 @@
+/target/
+/dist/
+# Never commit game files or built programs.
+*.dll
+*.exe
+*.original
